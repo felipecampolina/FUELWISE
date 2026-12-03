@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FuelWise: estimativa acadêmica de preços de combustíveis com dados históricos da ANP.">
+  <title>FuelWise • Estimativa de combustíveis</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav" aria-label="Navegação principal">
+      <a class="brand" href="#consulta" aria-label="FuelWise, início"><span>F</span> FuelWise</a>
+      <a href="#sobre">Como funciona</a>
+    </nav>
+    <div class="hero-content">
+      <p class="eyebrow">Dados públicos • estimativa transparente</p>
+      <h1>Um preço faz sentido<br>para a sua região?</h1>
+      <p>Consulte uma referência criada por Machine Learning a partir do histórico da ANP.</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="consulta" class="panel" aria-labelledby="consulta-title">
+      <div class="panel-heading">
+        <div>
+          <p class="step">Consulta local</p>
+          <h2 id="consulta-title">Informe o contexto</h2>
+        </div>
+        <p class="privacy">Sem cadastro ou dados pessoais</p>
+      </div>
+
+      <form id="query-form" novalidate>
+        <div class="form-grid">
+          <label>Estado (UF)
+            <select id="uf" name="uf" required><option value="">Selecione</option></select>
+          </label>
+          <label>Município
+            <select id="municipio" name="municipio" required disabled><option value="">Selecione a UF</option></select>
+          </label>
+          <label>Combustível
+            <select id="combustivel" name="combustivel" required disabled><option value="">Selecione o município</option></select>
+          </label>
+          <label>Bandeira <small>opcional</small>
+            <select id="bandeira" name="bandeira" disabled><option value="">Qualquer bandeira</option></select>
+          </label>
+          <label class="price-field">Preço encontrado <small>opcional</small>
+            <span class="input-prefix"><b>R$</b><input id="preco" name="preco" inputmode="decimal" placeholder="6,49" aria-describedby="price-help error" autocomplete="off"></span>
+            <span id="price-help" class="hint">Valor por litro, entre 0,01 e 20,00</span>
+          </label>
+        </div>
+        <p id="error" class="error" role="alert" aria-live="assertive"></p>
+        <button id="submit" type="submit">Gerar estimativa <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+
+    <section id="result" class="result" aria-live="polite" aria-labelledby="result-title" hidden>
+      <div class="result-main">
+        <p class="step">Resultado do modelo</p>
+        <h2 id="result-title">Preço estimado</h2>
+        <p class="estimate"><span id="estimate">R$ —</span><small>por litro</small></p>
+        <div id="comparison" class="comparison" hidden></div>
+      </div>
+      <div class="result-context">
+        <h3>Histórico recente</h3>
+        <dl id="stats" class="stats"></dl>
+        <p id="coverage" class="coverage"></p>
+        <p id="version" class="version"></p>
+      </div>
+    </section>
+
+    <section id="sobre" class="about" aria-labelledby="about-title">
+      <div>
+        <p class="eyebrow dark">Uso responsável de IA</p>
+        <h2 id="about-title">Uma referência,<br>não uma promessa.</h2>
+      </div>
+      <div class="about-copy">
+        <p><strong>O FuelWise aprende padrões históricos.</strong> Localidade, combustível, bandeira e período alimentam um modelo de regressão treinado com levantamentos públicos da ANP.</p>
+        <p>A estimativa não é preço oficial, recomendação de compra ou garantia de valor atual ou futuro. Mudanças recentes do mercado e combinações com poucos registros aumentam a incerteza. A decisão continua sendo sua.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>FuelWise • Protótipo acadêmico executado somente em localhost</p>
+    <p>Dados: ANP • sem coleta de dados pessoais</p>
+  </footer>
+</body>
+</html>
+

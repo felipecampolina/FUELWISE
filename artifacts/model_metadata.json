@@ -1,0 +1,352 @@
+{
+  "versao_modelo": "fuelwise-1.1.0",
+  "versao_codigo": "workspace inicial sem commit Git",
+  "treinado_em_utc": "2026-12-03T15:38:59.419834+00:00",
+  "algoritmo_selecionado": "random_forest_candidato",
+  "metricas_validacao": {
+    "regressao_linear_baseline": {
+      "mae": 0.34659287252546533,
+      "rmse": 0.45560498945735023,
+      "r2": 0.8291079310432373,
+      "predicao_minima": 4.255999332400778,
+      "predicao_maxima": 8.712170438814525
+    },
+    "random_forest_candidato": {
+      "mae": 0.2024114632742369,
+      "rmse": 0.27219065717197505,
+      "r2": 0.9390053992366713,
+      "predicao_minima": 3.3589589412509953,
+      "predicao_maxima": 8.69825600936631
+    }
+  },
+  "metricas_teste": {
+    "regressao_linear_baseline": {
+      "mae": 0.3717486968639191,
+      "rmse": 0.47255793243077215,
+      "r2": 0.8181839293149751,
+      "predicao_minima": 4.197088697597488,
+      "predicao_maxima": 8.739393956748836
+    },
+    "random_forest_candidato": {
+      "mae": 0.18595503275378827,
+      "rmse": 0.2534963150979624,
+      "r2": 0.947680274864149,
+      "predicao_minima": 3.461595067846961,
+      "predicao_maxima": 8.90314143518519
+    }
+  },
+  "metrica_selecao": "MAE",
+  "reavaliacao_versao_anterior": {
+    "avaliado_em_utc": "2026-12-03T15:37:40.642535+00:00",
+    "versao_avaliada": "fuelwise-1.0.0",
+    "periodo_novo": {
+      "inicio": "2026-07-01",
+      "fim": "2026-11-27"
+    },
+    "linhas_novas": 361617,
+    "grupos_avaliados": 170829,
+    "metricas_originais": {
+      "mae": 0.2785119970556953,
+      "rmse": 0.37026704281996087,
+      "r2": 0.880597322374477,
+      "predicao_minima": 4.04466978034806,
+      "predicao_maxima": 8.96907745485527
+    },
+    "metricas_periodo_novo": {
+      "mae": 0.3835898260982404,
+      "rmse": 0.48744391770607914,
+      "r2": 0.8055690718217664,
+      "predicao_minima": 4.0682754428563666,
+      "predicao_maxima": 8.707391077377448
+    },
+    "variacao_relativa_mae": 0.3772829542475049,
+    "limiar_revisao_relativa_mae": 0.2,
+    "revisao_recomendada": true,
+    "qualidade_lote_novo": {
+      "fonte": "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP)",
+      "formato": "CSV UTF-8, delimitado por ponto e vírgula, compactado em ZIP",
+      "lotes": [
+        {
+          "arquivo": "anp-2026-07-diesel-gnv.csv",
+          "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/dsan/2026/07-dados-abertos-precos-diesel-gnv.csv",
+          "sha256": "c33be03fbdbfa8e18a2b60a7100ccb120c11f358d8f50f5e9130d1fe3803b00c",
+          "linhas_lidas": 22625,
+          "periodo_inicio": "2026-07-01",
+          "periodo_fim": "2026-07-31"
+        },
+        {
+          "arquivo": "anp-2026-07-gasolina-etanol.csv",
+          "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/dsan/2026/07-dados-abertos-precos-gasolina-etanol.csv",
+          "sha256": "89b074d680a28e76a3183bd9df1bf3ad146d99a37a2df88dd2c92e80c96688a9",
+          "linhas_lidas": 49424,
+          "periodo_inicio": "2026-07-01",
+          "periodo_fim": "2026-07-31"
+        },
+        {
+          "arquivo": "anp-2026-08-diesel-gnv.csv",
+          "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/dsan/2026/08-dados-abertos-precos-2026-08-diesel-gnv.csv",
+          "sha256": "c8b79829f84bec3d3cb719470f8779fc273afd238297133ca7080b1bab609424",
+          "linhas_lidas": 23915,
+          "periodo_inicio": "2026-08-03",
+          "periodo_fim": "2026-08-31"
+        },
+        {
+          "arquivo": "anp-2026-08-gasolina-etanol.csv",
+          "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/dsan/2026/08-dados-abertos-precos-2026-08-gasolina-etanol.csv",
+          "sha256": "e6df13c414d93470751ccf9c2c705a1afa84904f17eb6b3c412fe11fd8ac6126",
+          "linhas_lidas": 51856,
+          "periodo_inicio": "2026-08-03",
+          "periodo_fim": "2026-08-31"
+        },
+        {
+          "arquivo": "anp-2026-09-diesel-gnv.csv",
+          "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/dsan/2026/09-dados-abertos-precos-2026-09-diesel-gnv.csv",
+          "sha256": "02b139c783e647c036482a6bfe4c423da8e835d4861b66b2b165da3cbf033be4",
+          "linhas_lidas": 23320,
+          "periodo_inicio": "2026-09-01",
+          "periodo_fim": "2026-09-30"
+        },
+        {
+          "arquivo": "anp-2026-09-gasolina-etanol.csv",
+          "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/dsan/2026/09-dados-abertos-precos-2026-09-gasolina-etanol.csv",
+          "sha256": "ffe4f7afa10e9d405f633d3f9569c9a56e365b9a9d3d74794db800453b08c481",
+          "linhas_lidas": 50717,
+          "periodo_inicio": "2026-09-01",
+          "periodo_fim": "2026-09-30"
+        },
+        {
+          "arquivo": "anp-2026-10-diesel-gnv.csv",
+          "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/dsan/2026/10-diesel-gnv.csv",
+          "sha256": "26d2ac8483d14cdb9f126360df673cc2fce8d232eb604fcb758bd5ce56457828",
+          "linhas_lidas": 22473,
+          "periodo_inicio": "2026-10-01",
+          "periodo_fim": "2026-10-30"
+        },
+        {
+          "arquivo": "anp-2026-10-gasolina-etanol.csv",
+          "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/dsan/2026/10-gasolina-etanol.csv",
+          "sha256": "2cb4991f472ac165bdfb4cf99236a0de665f4a9a0231e07ca4d365e343e32df6",
+          "linhas_lidas": 48992,
+          "periodo_inicio": "2026-10-01",
+          "periodo_fim": "2026-10-30"
+        },
+        {
+          "arquivo": "anp-2026-ultimas-4-semanas-diesel-gnv.csv",
+          "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/qus/ultimas-4-semanas-diesel-gnv.csv",
+          "sha256": "eb15518d20f851a07648b99e4e36198339bafa55dcf9c5699ad3b692605dbafb",
+          "linhas_lidas": 21229,
+          "periodo_inicio": "2026-11-02",
+          "periodo_fim": "2026-11-27"
+        },
+        {
+          "arquivo": "anp-2026-ultimas-4-semanas-gasolina-etanol.csv",
+          "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/qus/ultimas-4-semanas-gasolina-etanol.csv",
+          "sha256": "c5f5b2b6cb78b3def8273022bfe68fb6e9d7898e1f49565c6735bbaef4ea8306",
+          "linhas_lidas": 47066,
+          "periodo_inicio": "2026-11-02",
+          "periodo_fim": "2026-11-27"
+        }
+      ],
+      "linhas_lidas": 361617,
+      "ausentes_antes_tratamento": {
+        "uf": 0,
+        "municipio": 0,
+        "estabelecimento_id": 0,
+        "combustivel": 0,
+        "data_coleta": 0,
+        "preco": 0,
+        "bandeira": 0
+      },
+      "linhas_com_campo_obrigatorio_invalido": 0,
+      "linhas_com_preco_invalido": 0,
+      "duplicatas_exatas_removidas": 0,
+      "linhas_validas": 361617,
+      "periodo_inicio": "2026-07-01",
+      "periodo_fim": "2026-11-27",
+      "ufs": 27,
+      "municipios": 417,
+      "combustiveis": 6,
+      "observacao": "O lote publicado no endereço oficial de 2025/1 foi rejeitado: o conteúdo observado cobre 2005/1. Há lacuna entre 2025-01-01 e 2025-06-30. Para 2026/2, foram usados mensais oficiais e o recorte das quatro últimas semanas, pois o semestre consolidado ainda não estava publicado em 03/12/2026."
+    },
+    "nota": "A reavaliação não altera o modelo. O limiar de 20% é uma decisão versionada deste MVP para acionar revisão humana, não aprovação automática."
+  },
+  "seed": 42,
+  "periodo_dados": {
+    "inicio": "2024-07-01",
+    "fim": "2026-11-27"
+  },
+  "divisao_temporal": {
+    "selecao_treino_inicio": "2024-07-01",
+    "selecao_treino_fim": "2026-06-30",
+    "validacao_inicio": "2026-07-01",
+    "validacao_fim": "2026-09-30",
+    "treino_inicio": "2024-07-01",
+    "treino_fim": "2026-09-30",
+    "teste_inicio": "2026-10-01",
+    "teste_fim": "2026-11-27",
+    "linhas_agregadas_treino": 667150,
+    "linhas_agregadas_validacao": 104303,
+    "linhas_agregadas_teste": 66526,
+    "regra": "modelos selecionados em validação 2026-07-01 a 2026-09-30; avaliados em teste final 2026-10-01 a 2026-11-27"
+  },
+  "ajuste_artefato_publicado": {
+    "inicio": "2024-07-01",
+    "fim": "2026-11-27",
+    "linhas_agregadas": 733676,
+    "nota": "Após congelar algoritmo/configuração e registrar o teste final, o modelo aprovado foi reajustado com todos os dados disponíveis."
+  },
+  "configuracao": {
+    "tolerancia_classificacao": 0.05,
+    "limiar_baixa_representatividade": 20,
+    "janela_estatisticas_dias": 90,
+    "random_forest": {
+      "n_estimators": 80,
+      "max_depth": 18,
+      "min_samples_leaf": 5,
+      "max_features": 0.8
+    }
+  },
+  "ambiente": {
+    "python": "3.12.2",
+    "scikit_learn": "1.5.1",
+    "plataforma": "Windows-11-10.0.26300-SP0"
+  },
+  "qualidade_dados": {
+    "fonte": "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP)",
+    "formato": "CSV UTF-8, delimitado por ponto e vírgula; lotes históricos em ZIP",
+    "lotes": [
+      {
+        "arquivo": "anp-combustiveis-2024-02.zip",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/dsas/ca/ca-2024-02.zip",
+        "sha256": "63952c6786fe96289a643fdfbf4cf15e29264fb6a4c0be916a0708687aed71d4",
+        "linhas_lidas": 421382,
+        "periodo_inicio": "2024-07-01",
+        "periodo_fim": "2024-12-31"
+      },
+      {
+        "arquivo": "anp-combustiveis-2025-02.zip",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/dsas/ca/ca-2025-02.zip",
+        "sha256": "73faa3197a3813baa8c057b13045ea4cd799c45e51957b5094be90558f95258a",
+        "linhas_lidas": 384208,
+        "periodo_inicio": "2025-07-01",
+        "periodo_fim": "2025-12-31"
+      },
+      {
+        "arquivo": "anp-combustiveis-2026-01.zip",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/dsas/ca/ca-2026-01.zip",
+        "sha256": "e2799f8241cb2ae9cd8e67a6116ddc990115f95c66ba08d9a573a322190562f3",
+        "linhas_lidas": 422412,
+        "periodo_inicio": "2026-01-01",
+        "periodo_fim": "2026-06-30"
+      },
+      {
+        "arquivo": "anp-2026-07-diesel-gnv.csv",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/dsan/2026/07-dados-abertos-precos-diesel-gnv.csv",
+        "sha256": "c33be03fbdbfa8e18a2b60a7100ccb120c11f358d8f50f5e9130d1fe3803b00c",
+        "linhas_lidas": 22625,
+        "periodo_inicio": "2026-07-01",
+        "periodo_fim": "2026-07-31"
+      },
+      {
+        "arquivo": "anp-2026-07-gasolina-etanol.csv",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/dsan/2026/07-dados-abertos-precos-gasolina-etanol.csv",
+        "sha256": "89b074d680a28e76a3183bd9df1bf3ad146d99a37a2df88dd2c92e80c96688a9",
+        "linhas_lidas": 49424,
+        "periodo_inicio": "2026-07-01",
+        "periodo_fim": "2026-07-31"
+      },
+      {
+        "arquivo": "anp-2026-08-diesel-gnv.csv",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/dsan/2026/08-dados-abertos-precos-2026-08-diesel-gnv.csv",
+        "sha256": "c8b79829f84bec3d3cb719470f8779fc273afd238297133ca7080b1bab609424",
+        "linhas_lidas": 23915,
+        "periodo_inicio": "2026-08-03",
+        "periodo_fim": "2026-08-31"
+      },
+      {
+        "arquivo": "anp-2026-08-gasolina-etanol.csv",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/dsan/2026/08-dados-abertos-precos-2026-08-gasolina-etanol.csv",
+        "sha256": "e6df13c414d93470751ccf9c2c705a1afa84904f17eb6b3c412fe11fd8ac6126",
+        "linhas_lidas": 51856,
+        "periodo_inicio": "2026-08-03",
+        "periodo_fim": "2026-08-31"
+      },
+      {
+        "arquivo": "anp-2026-09-diesel-gnv.csv",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/dsan/2026/09-dados-abertos-precos-2026-09-diesel-gnv.csv",
+        "sha256": "02b139c783e647c036482a6bfe4c423da8e835d4861b66b2b165da3cbf033be4",
+        "linhas_lidas": 23320,
+        "periodo_inicio": "2026-09-01",
+        "periodo_fim": "2026-09-30"
+      },
+      {
+        "arquivo": "anp-2026-09-gasolina-etanol.csv",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/dsan/2026/09-dados-abertos-precos-2026-09-gasolina-etanol.csv",
+        "sha256": "ffe4f7afa10e9d405f633d3f9569c9a56e365b9a9d3d74794db800453b08c481",
+        "linhas_lidas": 50717,
+        "periodo_inicio": "2026-09-01",
+        "periodo_fim": "2026-09-30"
+      },
+      {
+        "arquivo": "anp-2026-10-diesel-gnv.csv",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/dsan/2026/10-diesel-gnv.csv",
+        "sha256": "26d2ac8483d14cdb9f126360df673cc2fce8d232eb604fcb758bd5ce56457828",
+        "linhas_lidas": 22473,
+        "periodo_inicio": "2026-10-01",
+        "periodo_fim": "2026-10-30"
+      },
+      {
+        "arquivo": "anp-2026-10-gasolina-etanol.csv",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/dsan/2026/10-gasolina-etanol.csv",
+        "sha256": "2cb4991f472ac165bdfb4cf99236a0de665f4a9a0231e07ca4d365e343e32df6",
+        "linhas_lidas": 48992,
+        "periodo_inicio": "2026-10-01",
+        "periodo_fim": "2026-10-30"
+      },
+      {
+        "arquivo": "anp-2026-ultimas-4-semanas-diesel-gnv.csv",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/qus/ultimas-4-semanas-diesel-gnv.csv",
+        "sha256": "eb15518d20f851a07648b99e4e36198339bafa55dcf9c5699ad3b692605dbafb",
+        "linhas_lidas": 21229,
+        "periodo_inicio": "2026-11-02",
+        "periodo_fim": "2026-11-27"
+      },
+      {
+        "arquivo": "anp-2026-ultimas-4-semanas-gasolina-etanol.csv",
+        "url": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/arquivos/shpc/qus/ultimas-4-semanas-gasolina-etanol.csv",
+        "sha256": "c5f5b2b6cb78b3def8273022bfe68fb6e9d7898e1f49565c6735bbaef4ea8306",
+        "linhas_lidas": 47066,
+        "periodo_inicio": "2026-11-02",
+        "periodo_fim": "2026-11-27"
+      }
+    ],
+    "linhas_lidas": 1589619,
+    "ausentes_antes_tratamento": {
+      "uf": 0,
+      "municipio": 0,
+      "estabelecimento_id": 0,
+      "combustivel": 0,
+      "data_coleta": 0,
+      "preco": 0,
+      "bandeira": 0
+    },
+    "linhas_com_campo_obrigatorio_invalido": 0,
+    "linhas_com_preco_invalido": 0,
+    "duplicatas_exatas_removidas": 0,
+    "linhas_validas": 1589619,
+    "periodo_inicio": "2024-07-01",
+    "periodo_fim": "2026-11-27",
+    "ufs": 27,
+    "municipios": 419,
+    "combustiveis": 6,
+    "observacao": "O lote publicado no endereço oficial de 2025/1 foi rejeitado: o conteúdo observado cobre 2005/1. Há lacuna entre 2025-01-01 e 2025-06-30. Para 2026/2, foram usados mensais oficiais e o recorte das quatro últimas semanas, pois o semestre consolidado ainda não estava publicado em 03/12/2026."
+  },
+  "limitacoes": [
+    "Existe lacuna de dados entre janeiro e junho de 2025.",
+    "A bandeira omitida usa a bandeira mais frequente do recorte recente como entrada do modelo.",
+    "Categorias e eventos posteriores a 27/11/2026 não foram avaliados.",
+    "As métricas globais não garantem a mesma qualidade em toda combinação local.",
+    "Novembro de 2026 usa o recorte oficial das quatro últimas semanas, não um mês consolidado."
+  ],
+  "artefato_sha256": "2340ef5eb9c77cc4b0d523a1a5468daf9232d2da745db71333098220ce43a44e"
+}

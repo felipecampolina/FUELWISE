@@ -1,0 +1,8 @@
+{
+  "requisicoes": 100,
+  "media_ms": 28.21,
+  "p95_ms": 46.84,
+  "max_ms": 52.8,
+  "criterio_p95_ate_3s": true,
+  "ambiente": "localhost, chamadas sequenciais, servidor Python ThreadingHTTPServer"
+}

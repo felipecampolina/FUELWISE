@@ -1,0 +1,11 @@
+.venv/
+.tools/
+.reference-text/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/raw/*.zip
+data/raw/*.csv
+data/processed/*.csv
+logs/*.log
+
