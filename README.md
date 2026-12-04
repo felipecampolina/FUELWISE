@@ -23,6 +23,15 @@ python app.py
 
 Abra `http://127.0.0.1:8000`. O artefato treinado `artifacts/fuelwise_model.joblib` acompanha esta entrega; a aplicação o carrega ao iniciar e **não retreina durante consultas**.
 
+## Publicação no Render.com
+
+O repositório inclui `render.yaml` (Blueprint) e `.python-version`. O mesmo servidor entrega o front-end (`web/`) e a API.
+
+1. No Render, escolha **New > Blueprint** e conecte este repositório do GitHub.
+2. O Render lê o `render.yaml`: instala `requirements.txt`, executa `python app.py` com `HOST=0.0.0.0` e a porta definida em `PORT`, e verifica `/api/health`.
+
+O servidor ocupa cerca de 420 MB de RAM com o modelo carregado, dentro do limite de 512 MB do plano gratuito. No plano gratuito, o serviço hiberna após 15 minutos sem acesso, e a primeira requisição depois disso leva cerca de 1 minuto.
+
 ## Reproduzir dados e treinamento
 
 ```powershell
