@@ -102,6 +102,9 @@ def run(host: str = "127.0.0.1", port: int = 8000) -> None:
 if __name__ == "__main__":
     import os
 
-    # Local: 127.0.0.1:8000. Em nuvem (Render), HOST=0.0.0.0 e PORT definido pelo serviço.
-    run(host=os.environ.get("HOST", "127.0.0.1"), port=int(os.environ.get("PORT", "8000")))
+    # Local: 127.0.0.1:8000. Em nuvem (Render), PORT é definido pelo serviço e o
+    # servidor passa a escutar em 0.0.0.0 para aceitar conexões externas.
+    port_env = os.environ.get("PORT")
+    default_host = "0.0.0.0" if port_env else "127.0.0.1"
+    run(host=os.environ.get("HOST", default_host), port=int(port_env or "8000"))
 
