@@ -1,9 +1,0 @@
-.git
-.venv
-.tools
-.reference-text
-__pycache__
-*.py[cod]
-.pytest_cache
-data
-logs

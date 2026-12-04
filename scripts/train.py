@@ -153,7 +153,7 @@ def main() -> None:
             "limiar_baixa_representatividade": LOW_COVERAGE_THRESHOLD,
             "janela_estatisticas_dias": RECENT_WINDOW_DAYS,
             "random_forest": {
-                "n_estimators": 80,
+                "n_estimators": 40,
                 "max_depth": 18,
                 "min_samples_leaf": 5,
                 "max_features": 0.8,

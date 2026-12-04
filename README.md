@@ -1,13 +1,3 @@
----
-title: FuelWise
-emoji: ⛽
-colorFrom: green
-colorTo: blue
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # FuelWise
 
 Protótipo acadêmico local que estima o preço esperado de combustíveis por litro a partir de dados históricos da Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP). O usuário escolhe UF, município e combustível, pode escolher uma bandeira e informar um preço observado. A aplicação mostra a estimativa, a comparação opcional, estatísticas recentes e um alerta de baixa cobertura.
@@ -33,27 +23,14 @@ python app.py
 
 Abra `http://127.0.0.1:8000`. O artefato treinado `artifacts/fuelwise_model.joblib` acompanha esta entrega; a aplicação o carrega ao iniciar e **não retreina durante consultas**.
 
-## Publicação no Hugging Face Spaces
+## Publicação no Render.com
 
-O app é publicado como Space do tipo Docker. O mesmo servidor entrega o front-end (`web/`) e a API. O cabeçalho YAML no topo deste README é a configuração do Space, e o `Dockerfile` define o contêiner, que escuta na porta 7860.
+O repositório inclui `render.yaml` (Blueprint) e `.python-version`. O mesmo servidor entrega o front-end (`web/`) e a API.
 
-1. Em huggingface.co, crie um Space com SDK **Docker** (template *Blank*), hardware gratuito *CPU basic*.
-2. Envie os arquivos com a CLI do Hugging Face. Ela envia o modelo de 84 MB por LFS automaticamente e não exige reescrever o histórico do Git:
+1. No Render, escolha **New > Blueprint** e conecte este repositório do GitHub.
+2. O Render lê o `render.yaml`: instala `requirements.txt`, executa `python app.py` com `HOST=0.0.0.0` e a porta definida em `PORT`, e verifica `/api/health`.
 
-```powershell
-python -m pip install huggingface_hub
-hf auth login
-hf upload SEU_USUARIO/fuelwise . . --repo-type=space --exclude ".git/*" ".venv/*" "logs/*" "data/*" "__pycache__/*" "*/__pycache__/*"
-```
-
-O Space fica em `https://SEU_USUARIO-fuelwise.hf.space`. O plano gratuito oferece 16 GB de RAM, suficiente para o modelo, que ocupa cerca de 450 MB carregado. O Space hiberna após 48 horas sem acesso e volta na visita seguinte.
-
-Para testar o contêiner localmente:
-
-```powershell
-docker build -t fuelwise .
-docker run --rm -p 7860:7860 fuelwise
-```
+Com o modelo de 40 árvores, o servidor ocupa cerca de 290 MB de RAM, com pico de cerca de 420 MB ao carregar o modelo, dentro do limite de 512 MB do plano gratuito. O modelo original de 80 árvores chegava a cerca de 690 MB e excedia o limite. No plano gratuito, o serviço hiberna após 15 minutos sem acesso, e a primeira requisição depois disso leva cerca de 1 minuto.
 
 ## Reproduzir dados e treinamento
 
@@ -115,7 +92,7 @@ A divisão é estritamente temporal:
 | Regressão Linear (baseline) | 0,3717 | 0,4726 | 0,8182 |
 | Random Forest (selecionado) | **0,1860** | **0,2535** | **0,9477** |
 
-O Random Forest foi escolhido antes de abrir o teste, pelo MAE de validação (0,2024 contra 0,3466 do baseline). Versão: `fuelwise-1.1.0`. O relatório completo e a configuração ficam em `artifacts/model_metadata.json`. As métricas são do teste temporal descrito; não representam garantia para toda localidade ou período futuro.
+O Random Forest foi escolhido antes de abrir o teste, pelo MAE de validação (0,2024 contra 0,3466 do baseline). Versão: `fuelwise-1.1.1`, que mantém as primeiras 40 das 80 árvores do `fuelwise-1.1.0` para caber nos 512 MB de RAM do Render (`scripts/trim_model.py`). As métricas abaixo são do modelo de 80 árvores. Nas 9.995 combinações de UF, município, combustível e bandeira, a estimativa reduzida difere da original em R$ 0,013/L em média (p95 R$ 0,035; máximo R$ 0,156). O relatório completo e a configuração ficam em `artifacts/model_metadata.json`. As métricas são do teste temporal descrito; não representam garantia para toda localidade ou período futuro.
 
 ### Reavaliação da versão anterior
 

@@ -69,7 +69,7 @@ def make_candidate() -> Pipeline:
             (
                 "model",
                 RandomForestRegressor(
-                    n_estimators=80,
+                    n_estimators=40,  # 40 árvores: cabe nos 512 MB de RAM do Render (plano gratuito)
                     max_depth=18,
                     min_samples_leaf=5,
                     max_features=0.8,

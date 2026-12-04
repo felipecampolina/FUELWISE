@@ -1,5 +1,5 @@
 {
-  "versao_modelo": "fuelwise-1.1.0",
+  "versao_modelo": "fuelwise-1.1.1",
   "versao_codigo": "workspace inicial sem commit Git",
   "treinado_em_utc": "2026-12-03T15:38:59.419834+00:00",
   "algoritmo_selecionado": "random_forest_candidato",
@@ -200,7 +200,7 @@
     "limiar_baixa_representatividade": 20,
     "janela_estatisticas_dias": 90,
     "random_forest": {
-      "n_estimators": 80,
+      "n_estimators": 40,
       "max_depth": 18,
       "min_samples_leaf": 5,
       "max_features": 0.8
@@ -348,5 +348,13 @@
     "As métricas globais não garantem a mesma qualidade em toda combinação local.",
     "Novembro de 2026 usa o recorte oficial das quatro últimas semanas, não um mês consolidado."
   ],
-  "artefato_sha256": "2340ef5eb9c77cc4b0d523a1a5468daf9232d2da745db71333098220ce43a44e"
+  "reducao_artefato": {
+    "realizada_em_utc": "2026-12-04T15:05:35.122911+00:00",
+    "versao_origem": "fuelwise-1.1.0",
+    "arvores_originais": 80,
+    "arvores_mantidas": 40,
+    "motivo": "Caber no limite de 512 MB de RAM da hospedagem gratuita (Render).",
+    "nota": "Mantidas as primeiras 40 árvores do modelo já ajustado, sem retreino. As métricas registradas são do modelo original de 80 árvores e não foram recalculadas para o modelo reduzido."
+  },
+  "artefato_sha256": "9461e621f50212eaf00a602dfac931b4e162e50b68ec447a5bfa0276ab7a39a9"
 }

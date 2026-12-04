@@ -100,7 +100,7 @@ class PublishedArtifactTests(unittest.TestCase):
         self.assertLess(split["treino_fim"], split["teste_inicio"])
         self.assertEqual(metadata["seed"], 42)
         self.assertIn("regressao_linear_baseline", metadata["metricas_teste"])
-        self.assertEqual(metadata["versao_modelo"], "fuelwise-1.1.0")
+        self.assertEqual(metadata["versao_modelo"], "fuelwise-1.1.1")
         self.assertEqual(metadata["periodo_dados"]["fim"], "2026-11-27")
         self.assertEqual(metadata["ajuste_artefato_publicado"]["fim"], "2026-11-27")
         self.assertTrue(metadata["reavaliacao_versao_anterior"]["revisao_recomendada"])
