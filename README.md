@@ -1,3 +1,13 @@
+---
+title: FuelWise
+emoji: ⛽
+colorFrom: green
+colorTo: blue
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # FuelWise
 
 Protótipo acadêmico local que estima o preço esperado de combustíveis por litro a partir de dados históricos da Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP). O usuário escolhe UF, município e combustível, pode escolher uma bandeira e informar um preço observado. A aplicação mostra a estimativa, a comparação opcional, estatísticas recentes e um alerta de baixa cobertura.
@@ -23,14 +33,27 @@ python app.py
 
 Abra `http://127.0.0.1:8000`. O artefato treinado `artifacts/fuelwise_model.joblib` acompanha esta entrega; a aplicação o carrega ao iniciar e **não retreina durante consultas**.
 
-## Publicação no Render.com
+## Publicação no Hugging Face Spaces
 
-O repositório inclui `render.yaml` (Blueprint) e `.python-version`. O mesmo servidor entrega o front-end (`web/`) e a API.
+O app é publicado como Space do tipo Docker. O mesmo servidor entrega o front-end (`web/`) e a API. O cabeçalho YAML no topo deste README é a configuração do Space, e o `Dockerfile` define o contêiner, que escuta na porta 7860.
 
-1. No Render, escolha **New > Blueprint** e conecte este repositório do GitHub.
-2. O Render lê o `render.yaml`: instala `requirements.txt`, executa `python app.py` com `HOST=0.0.0.0` e a porta definida em `PORT`, e verifica `/api/health`.
+1. Em huggingface.co, crie um Space com SDK **Docker** (template *Blank*), hardware gratuito *CPU basic*.
+2. Envie os arquivos com a CLI do Hugging Face. Ela envia o modelo de 84 MB por LFS automaticamente e não exige reescrever o histórico do Git:
 
-O servidor ocupa cerca de 420 MB de RAM com o modelo carregado, dentro do limite de 512 MB do plano gratuito. No plano gratuito, o serviço hiberna após 15 minutos sem acesso, e a primeira requisição depois disso leva cerca de 1 minuto.
+```powershell
+python -m pip install huggingface_hub
+hf auth login
+hf upload SEU_USUARIO/fuelwise . . --repo-type=space --exclude ".git/*" ".venv/*" "logs/*" "data/*" "__pycache__/*" "*/__pycache__/*"
+```
+
+O Space fica em `https://SEU_USUARIO-fuelwise.hf.space`. O plano gratuito oferece 16 GB de RAM, suficiente para o modelo, que ocupa cerca de 450 MB carregado. O Space hiberna após 48 horas sem acesso e volta na visita seguinte.
+
+Para testar o contêiner localmente:
+
+```powershell
+docker build -t fuelwise .
+docker run --rm -p 7860:7860 fuelwise
+```
 
 ## Reproduzir dados e treinamento
 
